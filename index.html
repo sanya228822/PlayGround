@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Неон Ритм 3D</title>
+  <style>
+    :root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#07111f}canvas{display:block;width:100%;height:100%;touch-action:none}.hud{position:fixed;z-index:5;top:0;left:0;width:100%;padding:18px 24px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.brand{font-weight:900;font-size:20px;text-shadow:0 3px 14px #000}.stats{text-align:right;font-weight:800;text-shadow:0 3px 14px #000}.progress{position:fixed;z-index:5;top:58px;left:24px;right:24px;height:5px;border-radius:20px;background:rgba(255,255,255,.12);overflow:hidden}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#22d3ee,#a3e635);box-shadow:0 0 14px #22d3ee}.overlay{position:fixed;z-index:20;inset:0;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 40%,rgba(35,82,112,.55),rgba(3,8,18,.94) 70%);backdrop-filter:blur(8px)}.overlay.hidden{display:none}.language-panel,.menu-panel{width:min(760px,calc(100vw - 32px));border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:28px;background:linear-gradient(145deg,rgba(20,43,66,.96),rgba(7,17,31,.96));box-shadow:0 28px 80px rgba(0,0,0,.55)}.eyebrow{color:#67e8f9;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:900;margin:0 0 8px}.language-panel h1,.menu-panel h1{margin:0 0 24px;font-size:clamp(28px,5vw,46px);line-height:1}.languages{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.lang-card{min-height:150px;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;background:rgba(255,255,255,.055)}.flag{font-size:42px;line-height:1}.lang-name{font-weight:900;font-size:17px}.pick{width:100%;height:42px;border:0;border-radius:12px;color:#07111f;background:#67e8f9;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 8px 25px rgba(103,232,249,.18)}.pick:hover{transform:translateY(-2px);background:#a5f3fc}.menu-panel{text-align:center}.menu-actions{display:flex;justify-content:center;gap:12px}.primary,.secondary{border:0;border-radius:14px;padding:15px 24px;font-weight:900;font-size:16px;cursor:pointer}.primary{background:#a3e635;color:#10200a}.secondary{background:rgba(255,255,255,.1);color:#fff}.gameover-score{font-size:56px;font-weight:950;margin:8px 0}.hint{position:fixed;z-index:6;bottom:20px;left:50%;transform:translateX(-50%);padding:9px 14px;border:1px solid rgba(255,255,255,.12);border-radius:30px;background:rgba(3,8,18,.48);font-size:12px;font-weight:800;opacity:.8}.menu-panel .small{color:#a9bdd2;margin:10px 0 22px}@media(max-width:650px){.languages{grid-template-columns:1fr}.lang-card{min-height:118px}.language-panel{max-height:calc(100dvh - 24px);overflow:auto}.hud{padding:14px}.brand{font-size:16px}.progress{top:50px;left:14px;right:14px}.hint{bottom:12px}}
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div class="hud"><div class="brand" id="brand">НЕОН РИТМ</div><div class="stats"><div id="percent">0%</div><div id="attempt">ПОПЫТКА 1</div></div></div>
+  <div class="progress"><i id="bar"></i></div>
+  <div class="hint" id="hint">ПРОБЕЛ / КЛИК — ПРЫЖОК</div>
+
+  <div class="overlay" id="languageOverlay">
+    <div class="language-panel">
+      <p class="eyebrow" id="eyebrow">НАСТРОЙКИ ЯЗЫКА</p>
+      <h1 id="languageTitle">Выберите язык</h1>
+      <div class="languages">
+        <div class="lang-card"><div class="flag">🇷🇺</div><div class="lang-name">Русский</div><button class="pick" data-lang="ru">Выбрать</button></div>
+        <div class="lang-card"><div class="flag">🇬🇧</div><div class="lang-name">English</div><button class="pick" data-lang="en">Select</button></div>
+        <div class="lang-card"><div class="flag">🇪🇸</div><div class="lang-name">Español</div><button class="pick" data-lang="es">Elegir</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="gameOver">
+    <div class="menu-panel"><p class="eyebrow" id="overEyebrow">ПОПЫТКА НЕ УДАЛАСЬ</p><h1 id="overTitle">Крушение</h1><div class="gameover-score" id="overScore">0%</div><p class="small" id="overText">Попробуй снова и держи ритм</p><div class="menu-actions"><button class="primary" id="retry">СНОВА</button></div></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

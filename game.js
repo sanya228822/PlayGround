@@ -13,10 +13,20 @@ function reset(){attempt++;player={x:180,y:groundY()-42,vy:0,size:42,onGround:tr
 function start(){attempt=1;reset();attempt=1;document.getElementById('attempt').textContent=i18n[lang].attempt(attempt)}
 function jump(){if(!running)return;if(player.onGround){player.vy=-760;player.onGround=false}}
 addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();jump()}});canvas.addEventListener('pointerdown',e=>{e.preventDefault();jump()});document.getElementById('retry').onclick=reset;
+document.getElementById('levelMenu').onclick=()=>{gameOver.classList.add('hidden');document.getElementById('levelMenuOverlay').classList.remove('hidden')};
+document.getElementById('backToGame').onclick=()=>{document.getElementById('levelMenuOverlay').classList.add('hidden');reset()};
 
 function rects(a,b){return a.x+a.w>a.bx&&a.x<a.bx+b.w&&a.y+a.h>a.by&&a.y<a.by+b.h}
-function update(dt){if(!running)return;player.vy+=1900*dt;player.y+=player.vy*dt;if(player.y+player.size>=groundY()){player.y=groundY()-player.size;player.vy=0;player.onGround=true;player.rot=Math.round(player.rot/(Math.PI/2))*(Math.PI/2)}else player.rot+=5*dt;cameraX+=260*dt;player.x=cameraX+180;progress=Math.min(100,(cameraX/(levelLength-900))*100);document.getElementById('percent').textContent=Math.floor(progress)+'%';document.getElementById('bar').style.width=progress+'%';for(const o of obstacles){const bx=o.x-cameraX+0,by=o.y;if(rects({x:player.x-cameraX,y:player.y,w:player.size,h:player.size},{bx,w:o.w,h:o.h}))crash();}if(cameraX>=levelLength){victory()}}
-function crash(){if(dead)return;dead=true;running=false;document.getElementById('overScore').textContent=Math.floor(progress)+'%';gameOver.classList.remove('hidden')}
+function update(dt){if(!running)return;player.vy+=1900*dt;player.y+=player.vy*dt;if(player.y+player.size>=groundY()){player.y=groundY()-player.size;player.vy=0;player.onGround=true;player.rot=Math.round(player.rot/(Math.PI/2))*(Math.PI/2)}else player.rot+=5*dt;cameraX+=260*dt;player.x=cameraX+180;progress=Math.min(100,(cameraX/(levelLength-900))*100);document.getElementById('percent').textContent=Math.floor(progress)+'%';document.getElementById('bar').style.width=progress+'%';for(const o of obstacles){
+  const bx=o.x-cameraX;
+  const by=o.y;
+  const px=player.x-cameraX;
+  const pad=o.type==='spike'?10:3;
+  if(o.type==='spike'){
+    if(px+player.size-pad>bx+8 && px+pad<bx+o.w-8 && player.y+player.size-pad>by+12 && player.y+pad<by+o.h) crash();
+  }else if(px+player.size-pad>bx && px+pad<bx+o.w && player.y+player.size-pad>by && player.y+pad<by+o.h) crash();
+}if(cameraX>=levelLength){victory()}}
+function crash(){if(dead)return;dead=true;running=false;document.getElementById('overTitle').textContent='Ты сдох';document.getElementById('overScore').textContent=Math.floor(progress)+'%';gameOver.classList.remove('hidden')}
 function victory(){running=false;document.getElementById('overEyebrow').textContent='УРОВЕНЬ ПРОЙДЕН';document.getElementById('overTitle').textContent='Победа!';document.getElementById('overScore').textContent='100%';gameOver.classList.remove('hidden')}
 
 function poly(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}

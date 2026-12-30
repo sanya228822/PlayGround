@@ -26,8 +26,21 @@
     </div>
   </div>
 
+  <div class="overlay hidden" id="levelMenuOverlay">
+    <div class="menu-panel"><p class="eyebrow">ВЫБОР ТРАССЫ</p><h1>Меню уровней</h1><p class="small">Уровни и уникальная музыка будут доступны в следующем обновлении</p><button class="primary" id="backToGame">Назад к игре</button></div>
+  </div>
+
   <div class="overlay hidden" id="gameOver">
-    <div class="menu-panel"><p class="eyebrow" id="overEyebrow">ПОПЫТКА НЕ УДАЛАСЬ</p><h1 id="overTitle">Крушение</h1><div class="gameover-score" id="overScore">0%</div><p class="small" id="overText">Попробуй снова и держи ритм</p><div class="menu-actions"><button class="primary" id="retry">СНОВА</button></div></div>
+    <div class="menu-panel">
+      <p class="eyebrow" id="overEyebrow">ПОПЫТКА НЕ УДАЛАСЬ</p>
+      <h1 id="overTitle">Ты сдох</h1>
+      <div class="gameover-score" id="overScore">0%</div>
+      <p class="small" id="overText">Не сдавайся — попробуй ещё раз</p>
+      <div class="menu-actions">
+        <button class="primary" id="retry">Заново</button>
+        <button class="secondary" id="levelMenu">В меню уровней</button>
+      </div>
+    </div>
   </div>
 
   <script src="game.js"></script>
